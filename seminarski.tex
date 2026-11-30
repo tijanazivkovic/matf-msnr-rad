@@ -1,0 +1,424 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX program = pdflatex
+% Izgradnja: pdflatex -> bibtex -> pdflatex -> pdflatex.
+% Potrebni izvori: seminarski.tex, seminarski.bib, panda.jpg.
+\documentclass[11pt,a4paper]{article}
+
+% Pismo i fontovi. Za cirilicu promeniti serbian u serbianc.
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,serbian]{babel}
+\usepackage{paratype,microtype}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.2cm,bottom=2.2cm,
+  headheight=15pt,headsep=.55cm,footskip=.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec,fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% Miran izgled akademskog teksta: naglasak je na citljivosti.
+\definecolor{mastilo}{HTML}{17263A}
+\definecolor{akcenat}{HTML}{147D78}
+\definecolor{linkboja}{HTML}{265B9B}
+\definecolor{siva}{HTML}{607080}
+\definecolor{svetla}{HTML}{F4F7F8}
+\definecolor{linija}{HTML}{D5DFE3}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=linkboja,
+  citecolor=linkboja,urlcolor=linkboja,
+  pdftitle={Šablon za seminarski rad},
+  pdfauthor={Prvi autor, drugi autor, treci autor, cetvrti autor}}
+\urlstyle{same}
+\linespread{1.07}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.3em}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\setlist[itemize]{leftmargin=1.5em,itemsep=.25em,topsep=.4em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=.25em,topsep=.4em}
+\captionsetup{font=small,labelfont={bf,sf},labelsep=period,
+  justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[figure]{position=bottom,skip=7pt,justification=centering}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\Large\sffamily\bfseries\color{mastilo}}
+  {\textcolor{akcenat}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{akcenat}}
+  {\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{.55em}
+\titlespacing*{\subsection}{0pt}{1em}{.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{siva}Seminarski rad}
+\fancyhead[R]{\sffamily\footnotesize\color{siva}Metodologija stručnog i naučnog rada}
+\fancyfoot[L]{\sffamily\footnotesize\color{siva}Matematički fakultet, Univerzitet u Beogradu}
+\fancyfoot[R]{\sffamily\small\color{siva}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newtcolorbox{uputstvo}[1]{enhanced,breakable,
+  colback=svetla,colframe=linija,boxrule=.4pt,
+  borderline west={2pt}{0pt}{akcenat},arc=1.5mm,
+  title={#1},coltitle=mastilo,colbacktitle=akcenat!7,
+  fonttitle=\sffamily\bfseries,left=3mm,right=3mm,
+  before skip=.8em,after skip=.8em}
+\newcommand{\nazivPrimera}{Primer}
+\addto\captionsserbianc{\renewcommand{\nazivPrimera}{Пример}}
+\newtheorem{primer}{\nazivPrimera}[section]
+
+% Kucice u izjavi: [0] je prazno, [1] je oznaceno.
+\newcommand{\llmPolje}[1]{%
+  \tikz[baseline=-.6ex]{%
+    \draw[line width=.45pt] (0,0) rectangle (.3,.3);
+    \ifnum#1=1\relax
+      \draw[line width=.8pt,line cap=round,line join=round]
+        (.05,.15) -- (.12,.07) -- (.25,.24);
+    \fi}}
+\newlist{llmSpisak}{itemize}{1}
+\setlist[llmSpisak]{label={},leftmargin=1.6em,labelsep=.55em,
+  itemsep=.18em,topsep=.35em,parsep=0pt,partopsep=0pt}
+\newcommand{\llmStavka}[2][0]{\item[\llmPolje{#1}] #2}
+
+\addto\captionsserbian{\renewcommand{\lstlistingname}{Listing}}
+
+% Citljivi primeri koda. Za drugi jezik promeniti language u listingu.
+\lstdefinestyle{kod}{
+  basicstyle=\small\ttfamily,columns=fullflexible,
+  backgroundcolor=\color{svetla},frame=single,
+  rulecolor=\color{linija},frameround=tttt,
+  xleftmargin=1.8em,framexleftmargin=1.5em,
+  numbers=left,numberstyle=\scriptsize\color{siva},
+  firstnumber=1,stepnumber=1,numbersep=8pt,
+  breaklines=true,breakatwhitespace=false,
+  keepspaces=true,showstringspaces=false,tabsize=4,
+  keywordstyle=\bfseries\color{linkboja},
+  commentstyle=\color{siva},
+  stringstyle=\color{akcenat},captionpos=b,
+  literate={č}{{\v c}}1 {ć}{{\'c}}1 {š}{{\v s}}1
+    {ž}{{\v z}}1 {đ}{{\dj}}1 {Č}{{\v C}}1 {Ć}{{\'C}}1
+    {Š}{{\v S}}1 {Ž}{{\v Z}}1 {Đ}{{\DJ}}1
+}
+\lstset{style=kod}
+
+% Zamenite naslov, podnaslov i podatke autora svojim podacima.
+% Kao podnaslov rada navedite osnovno pitanje na koje rad odgovara.
+\newcommand{\naslovRada}{Uticaj dostupnosti LLM-ova na samostalnost studenata pri rešavanju problema}
+\newcommand{\podnaslovRada}{Da li LLM-ovi utiču na samostalnost studenata pri rešavanju problema?}
+\newcommand{\prviAutor}{Živković Tijana, 1109/2026}
+\newcommand{\drugiAutor}{Matić Mihajlo, 1083/2026}
+\newcommand{\treciAutor}{Nikolić Ivana, 1091/2026}
+\newcommand{\cetvrtiAutor}{Božić Radovan, 1127/2026}
+\newcommand{\prviKontakt}{mi261109@alas.matf.bg.ac.rs}
+\newcommand{\drugiKontakt}{mi261083@alas.matf.bg.ac.rs}
+\newcommand{\treciKontakt}{mi261091@alas.matf.ac.bg.rs}
+\newcommand{\cetvrtiKontakt}{mi261127@alas.matf.bg.ac.rs}
+
+\begin{document}
+\color{mastilo}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{akcenat}SEMINARSKI RAD • MSNR}\par
+\vspace{.3cm}
+\noindent{\sffamily\fontsize{25}{29}\selectfont\bfseries\naslovRada\par}
+\vspace{.15cm}
+\noindent{\sffamily\large\color{akcenat}\podnaslovRada\par}
+\vspace{.2cm}
+\noindent{\color{siva}Metodologija stručnog i naučnog rada\\
+Matematički fakultet, Univerzitet u Beogradu\par}
+\vspace{.3cm}
+\noindent\begin{tabularx}{\textwidth}{@{}YY@{}}
+\textbf{\prviAutor} & \textbf{\drugiAutor} \\
+{\small\prviKontakt} & {\small\drugiKontakt} \\[.1cm]
+\textbf{\treciAutor} & \textbf{\cetvrtiAutor} \\
+{\small\treciKontakt} & {\small\cetvrtiKontakt}
+\end{tabularx}
+\vspace{.1cm}
+
+\begin{abstract}
+Ovo je \textbf{obavezan šablon za pisanje seminarskog rada}. Sadrži osnovna uputstva o formatu i primere upotrebe \LaTeX-a. \textbf{Naslov, podaci autora, sažetak i sadržaj moraju svi da stanu na prvu stranu.} U svom radu ovaj tekst zamenite sažetkom, a naslove, autore i ostale primere svojim sadržajem. Detaljna uputstva za pisanje nalaze se u materijalima navedenim u uvodu.
+\end{abstract}
+
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+\section{Uvod}
+\label{sec:uvod}
+
+
+\section{Teorijski okvir}
+\label{sec:teorija}
+
+
+\section{Metodologija}
+\label{sec:metodologija}
+
+Sa ciljem utvrđivanja da li dostupnost LLM-ova ima uticaja na samostalnost studenata pri rešavanju problema, kao ciljna grupa odabrani su studenti Matematičkog fakulteta, Univerziteta u Beogradu. S obzirom na to da su studenti koji uče programiranje relevantna populacija, istraživanje je fokusirano na studente svih stepena studija smera Informatika. Učešće u istraživanju bilo je dobrovoljno i potpuno anonimno.
+
+Istraživanje je sprovedeno distribuiranjem upitnika. Za kreiranje i distribuciju upitnika, kao i za prikupljanje odgovora ispitanika korišćen je Google forms onlajn alat. Studenti su pre popunjavanja upitnika upoznati sa ciljem istraživanja i uslovima. Upitnik je podešen tako da ga je svaki student mogao popuniti samo jedanput. Od studenata je zahtevan odgovor na svako postavljeno pitanje. Nisu sakupljani odgovori delimično popunjenih upitnika.
+
+Upitnik sadrži 22 pitanja, organizovanih u 5 sekcija. U nastavku se nalazi pregled pitanja sa objašnjenjima, prema odgovarajućim sekcijama koje odgovaraju podeli u samom upitniku.
+
+\subsection{Uvodna sekcija}
+
+Uvodna sekcija sadrži opis cilja istraživanja i uslova popunjavanja upitnika i, uz to, dva pitanja zatvorenog tipa. Prvo pitanje se odnosi na stepen studija učesnika. Drugo pitanje, \textit{Da li koristiš LLM pri rešavanju problema?}, je granajuće tako da studenti koji pri rešavanju problema ne koriste LLM odmah završavaju sa popunjavanjem upitnika. Ostala pitanja se tiču konkretnog načina upotrebe LLM-a tokom rešavanja problema i lične procene samostalnosti, te je cilj bio na samom početku utvrditi procenat studenata koji uopšte ne koriste LLM pri rešavanju problema.
+
+\subsection{Period i način upotrebe LLM-a}
+
+Druga sekcija upitnika na početku sadrži konkretna pitanja o periodu upotrebe. Pitanje \textit{Kada si počeo/la da koristiš LLM?} je zatvorenog tipa i odnosi se na stepen studija na kojima je student počeo da koristi LLM uz opciju za one koji su LLM počeli da koriste pre osnovnih studija. Na zatvoreno pitanje \textit{Koliko dugo koristiš LLM?} ponuđeni su konkretni vremenski okviri: ne duže od 6 meseci, period između 6 meseci i jedne godine, period duži od jedne godine. Ispitivanje perioda upotrebe uvedeno je radi utvrđivanja da li i kakav uticaj period korišćenja LLM-a ima na samostalnost studenata.
+
+Opšti način upotrebe LLM-a ispitan je zatvorenim pitanjem sa mogućnošću odabira više od jednog ponuđenog odgovora. Sledeći načini upotrebe ponuđeni su radi utvrđivanja uticaja načina upotrebe na samostalnost studenata:
+\begin{itemize}
+	\item za pretragu literature koja se tiče problema koji rešavaš
+	\item za nagoveštaj kada ne znaš kako da počneš sa rešavanjem problema
+	\item za rešavanje manjih potproblema na koje si samostalno rastavio/la početni problem
+	\item za proveru sopstvenog rešenja do kog si došao/la bez upotrebe LLM-a
+	\item kako bi dobio/la kvalitetnije/efikasnije rešenje od sopstvenog rešenja do kog si došao/la bez upotrebe LLM-a
+	\item za dobijanje kompletnog rešenja problema
+\end{itemize}
+
+Procena sopstvenog znanja o funkcionisanju LLM alata ispitana je skalom saglasnosti sa izjavom \textit{Znam kako LLM funkcioniše.} Granice skale su 1 - uopšte nisam saglasan/na i 5 - potpuno saglasan/na, tako da vrednost 3 označava neutralnost.
+
+Situaciono pitanje \textit{Ako zapneš pri rešavanju zadatka, šta bi najpre uradio/la?} zahteva tačno jedan od 5 ponuđenih odgovora ili navođenje sopstvenog kratkog odgovora. Ovim pitanjem ispituje se šta je studentima inicijalni pristup u datoj situaciji i da li se oslanjaju na druge vidove pomoći osim upotrebe LLM-a. Ponuđeni su odgovori: pokušao/la bih još sam/a; pregledao/la bih beleške; tražio/la bih nagoveštaj od LLM-a; tražio/la bih kompletno rešenje od LLM-a; pitao/la bih kolegu ili nastavnika.
+
+\subsection{Samostalni rad na rešavanju problema pre korišćenja LLM-a}
+
+Treća sekcija sadrži pitanja koja se tiču upornosti studenata u samostalnom rešavanju problema pre nego što se okrenu upotrebi LLM alata, kao i trenutka u kom zatraže konkretnu pomoć od LLM alata. Ova sekcija sadrži i pitanja kojima se ispituje upotreba LLM alata u zavisnosti od težine problema koji student rešava.
+
+Prva dva pitanja ispituju \textbf{koliko puta} i \textbf{koliko dugo} student pokušava da reši problem pre nego što zatraži pomoć od LLM-a. Oba pitanja su uvrštena u upitnik radi bolje procene upornosti studenata tako da osim okvirnog broja pokušaja postoji i vremenska odrednica jednog konkretnog pokušaja. Na prvo pitanje student odgovara odabirom jednog od tri ponuđena odgovora: ne pokušavam sam/a, barem jednom, više puta. Drugo pitanje ima ponuđene konkretne vremenske periode i opciju koju student bira ukoliko vreme zavisi od težine problema.
+
+Na naredna dva pitanja student odgovara odabirom jedne vrednosti na skali saglasnosti sa izjavama, redom: \textit{Zbog dostupnosti LLM-a kraće pokušavam da rešim \textbf{lak problem} sam/a.} i \textit{Zbog dostupnosti LLM-a kraće pokušavam da rešim \textbf{težak problem} sam/a.} Ispitivanje perioda pokušaja rešavanja lakog i teškog problema odvojeno je radi utvrđivanja da li studenti LLM alate koriste prilikom rešavanja svih problema i da li se i kako upotreba razlikuje u zavisnosti od težine problema. S tim u vezi uvršteno je i pitanje procene težine zadatka na koje student odgovara odabirom vrednosti na skali saglasnosti sa datom izjavom. Sva tri pitanja imaju istu skalu sa granicama 1 - uopšte nisam saglasan/na i 5 - potpuno saglasan/na, tako da vrednost 3 označava neutralnost.
+
+Pitanjem \textit{Kada zapneš u rešavanju problema, koliko često ti je LLM \textbf{prvi} izvor pomoći?} ispituje se učestalost primene LLM-a kao primarnog izvora pomoći tokom rešavanja problema. Odgovor je jedna vrednost na skali čije su granice 1 - nikada i 5 - uvek, tako da vrednost 3 ima značenje ponekad. Dualno ovom pitanju, skalom saglasnosti sa izjavom \textit{LLM koristim pri rešavanju problema kao \textbf{poslednji} izvor pomoći.} ispituje se koji procenat studenata traži pomoć od LLM-a tek nakon što iscrpe sve ostale vrste pomoći, kada ne mogu samostalno da reše problem. Granice skale su 1 - uopšte nisam saglasan/na i 5 - potpuno saglasan/na, tako da vrednost 3 označava neutralnost.
+
+\subsection{Prihvatanje rešenja problema dobijenog upotrebom LLM-a}
+
+Prvo pitanje četvrte sekcije ispituje koliko je studentima važno da u potpunosti razumeju rešenje dobijeno upotrebom LLM alata pre nego što ga prihvate. Odgovor na pitanje je izbor na skali čije su granice 1 - uopšte nije važno i 5 - veoma je važno, tako da vrednost 3 označava umerenu važnost. Uz važnost razumevanja, ispitana je i učestalost prihvatanja rešenja iako student nije siguran da dobijeno rešenje u potpunosti razume. Granice skale su 1 - nikada i 5 - uvek. Oba pitanja uvedena su radi procene odnosa pridavanja velike važnosti razumevanju dobijenog rešenja i prihvatanja rešenja koje studenti ne razumeju u potpunosti.
+
+Poslednja dva pitanja četvrte sekcije su: \textit{Kada koristiš LLM za pomoć pri rešavanju problema, koliko često za proveru dobijenog rešenja koristiš LLM?} i
+\textit{Nakon što upotrebiš LLM za rešavanje problema, koliko često kasnije za rešavanje sličnog problema koristiš LLM?}. Pitanja su uvrštena u upitnik radi ispitivanja, redom, samostalnosti u proveri rešenja dobijenog korišćenjem LLM alata i samostalnosti u rešavanju sličnih problema, iako je originalni problem rešen uz pomoć LLM-a. Prvim pitanjem testira se pretpostavka da studenti koji koriste LLM pri rešavanju problema ne proveravaju samostalno dobijena rešenja. Drugim pitanjem proverava se da li studenti nauče kako LLM dolazi do rešenja kako bi u budućnosti slične zadatke rešavali bez upotrebe LLM alata. Oba pitanja su skale učestalosti sa granicama 1 - nikada i 5 - uvek.
+
+\subsection{Lična ocena sopstvene samostalnosti pri rešavanju problema}
+
+Na početku poslednje sekcije, ispituje se da li je broj samostalno rešenih problema u odnosu na broj rešenih pomoću LLM alata (u periodu od kada student koristi LLM) veći, isti ili manji. Cilj je dobiti grubu procenu uticaja LLM alata na samostalnost studenata. S tim u vezi, dodato je drugo pitanje \textit{Da li smatraš da samostalno rešavaš problem iako koristiš LLM tokom rešavanja?}. Ideja je ispitati i da li studenti smatraju rešenje sopstvenim iako koriste LLM.
+
+Lični razlozi upotrebe ispitani su pitanjem \textit{Prema tvom ličnom iskustvu, LLM koristiš zato što...} na koje student može odabrati jedan ili više od 6 ponuđenih odgovora, ali ujedno i dodati sopstven kratak odgovor. Ponuđeni su odgovori:
+\begin{itemize}
+	\item osećaš nesigurnost/blokadu kada treba da počneš sa rešavanjem problema
+	\item želiš da proces rešavanja problema traje kraće
+	\item nisi siguran/na u kvalitet sopstvenog rešenja do kog si došao/la bez upotrebe LLM-a
+	\item želiš da saznaš ostale načine za rešavanje problema, osim onog na koji si ti rešio/la problem
+	\item ti LLM tokom rada daje sistematičnost koju smatraš da ne postižeš kada samostalno rešavaš problem
+	\item je upotreba LLM-a tvoja navika
+\end{itemize}
+
+Poslednje pitanje \textit{Od kada koristiš LLM, kako se promenila tvoja samostalnost u rešavanju problema?} je otvorenog tipa i dozvoljen je proizvoljno dug odgovor, u skladu sa ograničenjima korišćenog Google forms alata. Odgovori na ovo i prethodno pitanje daju sliku o ličnoj oceni sopstvene samostalnosti i pružaju uvid u to da li studenti smatraju da LLM povećava, smanjuje ili nema uticaja na njihovu samostalnost.
+
+\section{Rezultati istraživanja}
+\label{sec:rezultati}
+
+Broj sakupljenih popunjenih upitnika je 42. Na svako pitanje odgovor je obavezan i nema delimično popunjenih upitnika. Analizom su obuhvaćeni svi dobijeni odgovori. Analiza i vizuelizacija rezultata dobijena je primenom dostupnih biblioteka za rad sa podacima u programskom jeziku python.
+
+Od ukupnog broja studenata koji su popunili upitnik, njih 20 (47.62\%) je na osnovnim akademskim, 21 (50.00\%) je na master akademskim, dok je na doktorskim akademskim studijama 1 (2.38\%). Od ukupnog broja ispitanika jedna osoba, odnosno njih 2.38\% odogovorilo je da ne koristi LLM pri rešavanju problema, dok 41 student (97.62\%) koristi LLM. S obzirom na to da je pitanje o upotrebi LLM-a granajuće i da je 2.38\% studenata popunjavanje upitnika završilo tim pitanjem, u nastavku su prikazani rezultati i analiza odgovora studenata koji koriste LLM pri rešavanju problema. Rezultati su prikazani redom prema odgovarajućim sekcijama koje odgovaraju podeli u samom upitniku.
+
+\subsection{Period i način upotrebe LLM-a}
+
+Od ukupnog broja studenata koji koriste LLM, 4.88\% studenata počelo je sa upotrebom pre osnovnih studija, 87.8\% na osnovnim studijama, 7.32\% na master studijama, dok nijedan student nije počeo LLM da koristi na doktorskim studijama. Od svih studenata master studija njih 90.48\% je LLM počelo da koristi na osnovnim studijama. Svi doktorandi su LLM počeli da koriste pre doktorskih studija. Najviše studenata, njih 78.05\%, LLM koristi duže od jedne godine, između 6 meseci i jedne godine 14.63\% studenata, a njih 7.32\% ne koristi LLM duže od 6 meseci.
+
+Najčešći način upotrebe je provera sopstvenog rešenja do kog student dolazi bez upotrebe LLM-a (80.49\%), dok je odmah zatim pretraga literature koja se tiče problema uz pomoć LLM-a (73.17\%). Studenti najređe koriste LLM za nagoveštaj kada ne znaju kako da počnu sa rešavanjem problema; takav način upotrebe odabralo je 26.83\% studenata. U dodatku, na Slici~\ref{fig:nacinUpotrebe}, prikazana je učestalost svakog ponuđenog načina upotrebe, sortirana rastuće.
+
+Ukupno 85.37\% studenata je saglasno (58.54\%) ili u potpunosti saglasno (26.83\%) sa izjavom \textit{Znam kako LLM funkcioniše}. Niko od studenata nije odabrao opciju 1 - uopšte nisam saglasan/na, a 2 - nisam saglasan/na odabralo je 4.88\%. Neutralnih je 9.76\%. Prosek je 4.07, standardna devijacija je 0.75, a medijana je 4.
+
+U situaciji kada zapnu pri rešavanju problema, najveći broj studenata (njih 34.15\%) zatraži nagoveštaj od LLM-a. Jednak broj studenata (24.39\%) najpre pogleda beleške i pokuša još samostalno da reši problem. Kolegu ili nastavnika bi najpre pitalo 4.88\% studenata, a podjednako mnogo studenata traži od LLM-a kompletno rešenje problema. Studenti su dodali svoje odgovore i 2.44\% najpre pokuša ponovo sutradan, isto toliko prvo pregleda prethodno rešene probleme i to kombinuje sa odgovorom LLM-a, i identičan broj studenata sebi odredi period samostalnog rada dok ne zatraži nagoveštaj od LLM-a.
+
+\subsection{Samostalni rad na rešavanju problema pre korišćenja LLM-a}
+
+Pre nego što od LLM-a zatraže pomoć, 46.34\% studenata barem jedanput pokuša samostalno da reši problem, a skoro jednak broj više puta pokušava, njih 48.78\%. Svega 4.88\% njih ne pokušava samostalno da reši problem. Najviše studenata (34.15\%) označilo je da period samostalnog pokušaja rešavanja zavisi od problema, dok 2.44\% studenata samostalno pokušava manje od 5 minuta. Svega 2.44\% studenata ne pokušava samostalno da reši problem. Na Slici~\ref{fig:brojIPeriodPokusaja} prikazani su odgovori studenata na broj i period samostalnog pokušaja rešavanja problema.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.44\linewidth]{pieKolikoPutaNoTitle.png}
+	\hfill
+	\includegraphics[width=0.55\linewidth]{pieKolikoDugoNoTitle.png}
+	\caption{Broj pokušaja i period samostalnog rešavanja problema pre upotrebe LLM-a.}
+	\label{fig:brojIPeriodPokusaja}
+\end{figure}
+
+Saglasnost studenata sa izjavom da kraće pokušava da reši \textbf{lak problem} sam/a je uniformna, tako da je ukupno 43.9\% saglasno (21.95\%) ili u potpunosti saglasno (21.95\%). Najviše je neutralnih (24.39\%). Onih koji nisu saglasni je 19.51\%, dok sa izjavom uopšte nije saglasno 12.2\%. Prosek je 3.22, standardna devijacija je 1.33, a medijana je 3. U poređenju sa tim, ukupno 63.41\% studenata je saglasno (43.9\%) ili u potpunosti saglasno (19.51\%) sa izjavom da kraće pokušava da reši \textbf{težak problem} sam/a. Sa izjavom uopšte nije saglasno svega 2.44\%. Prosek vrednosti je 3.58, standardna devijacija 1.09, a medijana je 4. Na Slici~\ref{fig:kraceResavanjeLakogTeskog} prikazana je saglasnost studenata sa izjavama, redom, o kraćem pokušaju rešavanja lakog i teškog zadatka.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.32\linewidth]{pieKraceLakProblem.png}
+	\hfill
+	\includegraphics[width=0.6\linewidth]{pieKraceTezakProblemLegend.png}
+	\caption{Saglasnost studenata sa kraćim rešavanjem lakog i teškog problema zbog dostupnosti LLM-a.}
+	\label{fig:kraceResavanjeLakogTeskog}
+\end{figure}
+
+Ukupno 63.42\% studenata nije saglasno (34.15\%) ili uopšte nije saglasno (29.27\%) sa izjavom da im je teže da procene težinu problema od kada koriste LLM. Neutralnih je 19.51\%, saglasnih sa izjavom je 12.2\%, dok je njih 4.88\% u potpunosti saglasno. Prosek je 2.29, standardna devijacija 1.17, a medijana je 2.
+
+LLM kao prvi izvor pomoći, ukupno 70.73\% studenata koristi često (56.1\%) ili uvek (14.63\%). Kao prvi izvor pomoći, LLM nikada ne koristi 2.44\% studenata. Prosek je 3.76, standardna devijacija 0.86, a medijana je 4. Sa izjavom da je LLM studentu poslednji izvor pomoći nije saglasno 58.54\%, a uopšte nije saglasno 19.51\% studenata. LLM kao poslednji izvor pomoći koristi 4.88\% studenata. Prosečna vrednost je 2.22, standardna devijacija 1.04, a medijana je 2. Slika~\ref{fig:prviIPOslednjiIzvorPomoci} pokazuje raspodelu učestalosti upotrebe LLM-a kao prvog izvora pomoći i saglasnosti da je LLM poslednji izvor pomoći.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.47\linewidth]{barPrviIzvorPomoci.png}
+	\hfill
+	\includegraphics[width=0.47\linewidth]{barPoslednjiIzvorPomoci.png}
+	\caption{LLM kao prvi i poslednji izvor pomoći pri rešavanju problema.}
+	\label{fig:prviIPOslednjiIzvorPomoci}
+\end{figure}
+
+\subsection{Prihvatanje rešenja problema dobijenog upotrebom LLM-a}
+
+Na pitanje o važnosti razumevanja svakog koraka pre prihvatanja ponuđenog rešenja od LLM-a, nijedan student nije odabrao opciju 2 - malo je važno niti 1 - uopšte nije važno. Samo 9.76\% studenata smatra razumevanje svakog koraka umereno važnim. Velika većina studenata (90.24\%) smatra razumevanje važnim (21.95\%) ili veoma važnim (68.29\%). Prosek je 4.59, standardna devijacija 0.67, a medijana 5. S tim u vezi, 19.51\% studenata nikada ne prihvata rešenje dobijeno upotrebom LLM-a kada nisu sigurni da ga u potpunosti razumeju, a 48.78\% retko prihvata. Ponekad će u ovakvoj situaciji rešenje prihvatiti 24.39\% studenata, a često njih 7.32\%. Nijedan student nije odabrao opciju 5 - uvek. Prosek je 2.2, standardna devijacija 0.84, a medijana 2. U dodatku se na Slici~\ref{fig:vaznostRazumevanjaIPrihvatanjeUprkos} nalazi prikaz odgovora studenata o važnosti u učestalosti prihvatanja rešenja bez razumevanja u potpunosti.
+
+Nakon upotrebe LLM-a za rešavanje problema, dobijeno rešenje 39.02\% studenata često proverava pomoću LLM alata, a njih 7.32\% to radi uvek. LLM za proveru dobijenog rešenja ponekad upotrebi 26.83\%, retko 12.20\%, a nikada 14.63\% studenata. Prosek je 3.12, standardna devijacija 1.19, a medijana 3. Kada reše problem pomoću LLM-a, kasnije za rešavanje sličnog problema LLM često koristi 19.51\%, a uvek 9.76\% studenata. Ponekad LLM na ovaj način upotrebljava 36.59\%, retko 29.27\%, a nikada 4.88\% studenata. Prosek je 3, standardna devijacija 1.05, a medijana 3. U dodatku se na Slici~\ref{fig:LLMProveraISlicanProblem} nalazi prikaz učestalosti opisanih primena LLM-a.
+
+\subsection{Lična ocena sopstvene samostalnosti pri rešavanju problema}
+
+Od kada koriste LLM, broj samostalno rešenih problema u odnosu na broj onih rešenih korišćenjem LLM-a je za 39.02\% studenata isti, za 39.02\% manji, a 21.95\% studenata je samostalno rešilo više problema. Uz to, mišljenja studenata su polarizovana oko pitanja \textit{Da li smatraš da samostalno rešavaš problem iako koristiš LLM tokom rešavanja?}. Rezultati pokazuju da 51.22\% studenata smatra da samostalno rešava problem iako koriste LLM tokom rešavanja, nasuprot onih 48.78\% koji to ne smatraju.
+
+Najčešće odabran razlog upotrebe LLM-a tokom rešavanja problema je otkrivanje drugih načina rešavanja problema (68.29\% studenata je odabralo tu opciju). Od ponuđenih razloga, podjednako retko (21.95\%) su odabrani razlozi upotrebe po navici i zbog nesigurnosti u sopstveno rešenje dobijeno bez korišćenja LLM-a. Na ovo pitanje, pored ponuđenih, studenti su birali i svoje razloge upotrebe: LLM je efikasniji način pretrage Interneta od Google pretraživača; LLM je koristan u inicijalnoj fazi rešavanja problema kao provera da li je student na putu ka dobrom rešenju; student nije dovoljno stručan da reši problem; LLM je koristan za dobijanje nagoveštaja kada student ne ume da reši problem. Slika~\ref{fig:razloziUpotrebe} prikazuje učestalost izbora ponuđenih odgovora.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1\linewidth]{barRazloziUpotrebe.png}
+	\caption{Razlozi upotrebe LLM alata.}
+	\label{fig:razloziUpotrebe}
+\end{figure}
+
+Odgovori studenata na otvoreno pitanje \textit{Od kada koristiš LLM, kako se promenila tvoja samostalnost u rešavanju problema?} su ručno razvrstani u sledeće kategorije: nepotpuni odgovori; odgovori u kojima je eksplicitno navedeno da se samostalnost smanjila; odgovori u kojima je eksplicitno navedeno da je samostalnost nepromenjena; odgovori u kojima je eksplicitno navedeno da se samostalnost poboljšala; odgovori iz kojih se ne može direktno zaključiti da li student smatra da je uticaj LLM po njega pozitivan ili negativan. Upečatljivo je da je 34.15\% studenata direktno odgovorilo da je manje samostalno u rešavanju problema, od kada koriste LLM. Tabela~\ref{tab:otvorenoPitanjeOdgovori} sadrži broj odgovora po kategorijama. U odgovorima u kojima studenti nisu eksplicitno naveli da je samostalnost veća ili manja, dominira iskustvo izmenjene samostalnosti. Studenti su naveli različite aspekte u kojima im LLM ubrzava rad (tokom učenja, rešavanja i težih i lakših problema, provere rešenja i u debagovanju, pripreme ispita). U jednom odgovoru student navodi da smatra da se ne oseća manje samostalnim, ali da je „bespomoćan“ naspram znanja koje LLM ima o njegovim projektima. Jedna studentkinja je navela da se trudi da rešava probleme sama, ali da joj je lakše dok radi jer zna da će problem sigurno moći da reši uz pomoć LLM-a.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Odgovori (41 ukupno) na otvoreno pitanje o promenama u samostalnosti studenata pri rešavanju problema razvrstani po kategorijama.}
+	\label{tab:otvorenoPitanjeOdgovori}
+	\begin{tabularx}{0.73\linewidth}{@{}lrr@{}}
+		\toprule
+		\textbf{Kategorija odgovora} & \textbf{Broj odgovora} & \textbf{Broj odgovora (\%)} \\
+		\midrule
+		Nepotpuni odgovori & 4 & 9.76 \\
+		Povećana samostalnost & 4 & 9.76 \\
+		Nepromenjena samostalnost & 6 & 14.63 \\
+		Ne može se direktno zaključiti & 13 & 31.71 \\
+		Smanjena samostalnost & 14 & 34.15 \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Diskusija dobijenih rezultata}
+\label{sec:diskusija}
+
+\section{Zaključak}
+\label{sec:zakljucak}
+
+Ovde unesite zaključak svog rada.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Literatura}
+\bibliographystyle{plain}
+\bibliography{seminarski}
+
+\appendix
+\section{Dodatni materijal}
+\label{app:dodatak}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1\linewidth]{barNacinUpotrebe.png}
+	\caption{Način upotrebe LLM alata.}
+	\label{fig:nacinUpotrebe}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.38\linewidth]{pieVaznostRazumevanja.png}
+	\hfill
+	\includegraphics[width=0.56\linewidth]{piePrihvatanjeNesigurniLegend.png}
+	\caption{Važnost razumevanja dobijenog rešenja i učestalost prihvatanja dobijenog rešenja LLM-a kada student nije siguran da rešenje razume.}
+	\label{fig:vaznostRazumevanjaIPrihvatanjeUprkos}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.38\linewidth]{pieProveraDobijenogResenjaLLM.png}
+	\hfill
+	\includegraphics[width=0.56\linewidth]{pieLLMZaSlicanProblemLegend.png}
+	\caption{Učestalost primene LLM-a za proveru dobijenog rešenja pomoću LLM-a i za rešavanje sličnog problema.}
+	\label{fig:LLMProveraISlicanProblem}
+\end{figure}
+
+% OBAVEZNA IZJAVA: ostaje na kraju rada i kada obrisete opcioni dodatak.
+% Oznacavanje kucica: promenite [0] u [1] kod zeljene stavke.
+% Primer: \llmStavka[1]{Lekturu i ispravku gramatickih i pravopisnih gresaka}
+% Prve dve opcije su alternative. Ako su alati korisceni, upisite nazive
+% umesto donje linije i oznacite sve odgovarajuce nacine upotrebe.
+% Potpisi se preuzimaju iz imena autora upisanih na pocetku ovog fajla.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Izjava o korišćenju alata zasnovanih na veštačkoj inteligenciji}
+\label{izjava:llm}
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.35em}
+\begin{center}
+{\sffamily\Large\bfseries IZJAVA}\par
+\vspace{.15em}
+{\sffamily\normalsize\bfseries o korišćenju alata zasnovanih na veštačkoj inteligenciji}
+\end{center}
+
+\begin{llmSpisak}
+\llmStavka[0]{U izradi rada nisu korišćeni alati zasnovani na veštačkoj inteligenciji.}
+\llmStavka[0]{U izradi rada korišćeni su sledeći alati zasnovani na veštačkoj inteligenciji: \underline{\hspace{4.5cm}}}
+\end{llmSpisak}
+
+Ako su alati zasnovani na veštačkoj inteligenciji korišćeni, obeležite sve načine na koje su korišćeni.
+
+\textbf{1. Za pisani deo rada, alati zasnovani na veštačkoj inteligenciji su korišćeni za:}
+\begin{llmSpisak}
+\llmStavka[0]{Lekturu i ispravku gramatičkih i pravopisnih grešaka}
+\llmStavka[0]{Preformulisanje ili stilsku doradu teksta}
+\llmStavka[0]{Generisanje delova teksta}
+\llmStavka[0]{Prevođenje teksta}
+\llmStavka[0]{Predlaganje strukture i organizacije rada}
+\llmStavka[0]{Objašnjavanje stručnih pojmova i koncepata}
+\llmStavka[0]{Pretraživanje, sažimanje ili tumačenje literature i drugih izvora}
+\llmStavka[0]{Obradu i analizu podataka ili tumačenje rezultata}
+\llmStavka[0]{Izradu slika, dijagrama, tabela ili drugih grafičkih elemenata}
+\llmStavka[0]{Razmatranje ideja i mogućih pristupa}
+\llmStavka[0]{Rešavanje zadataka, izvođenje dokaza ili proveru rešenja}
+\llmStavka[0]{Drugo: \underline{\hspace{8cm}}}
+\end{llmSpisak}
+
+\textbf{2. Obavezne izjave}
+\begin{llmSpisak}
+\llmStavka[1]{Potvrđujem da su u ovoj izjavi navedeni svi načini na koje su alati zasnovani na veštačkoj inteligenciji korišćeni.}
+\llmStavka[1]{Potvrđujem da razumem i mogu da objasnim celokupan sadržaj, rezultate i tvrdnje u predatom radu, uključujući sve delove nastale uz pomoć alata zasnovanih na veštačkoj inteligenciji.}
+\llmStavka[1]{Preuzimam punu odgovornost za sadržaj, rezultate i tvrdnje iznete u predatom radu, uključujući njihovu tačnost i verodostojnost.}
+\llmStavka[1]{Potvrđujem da je konačna verzija rada rezultat mog rada i odluka i da korišćenje alata zasnovanih na veštačkoj inteligenciji nije zamenilo moje razumevanje i samostalno donošenje odluka u izradi rada.}
+\llmStavka[1]{Potvrđujem da, ako se to od mene zatraži, mogu da izmenim ili dopunim bilo koji deo rada bez korišćenja alata zasnovanih na veštačkoj inteligenciji.}
+\end{llmSpisak}
+
+\vspace{.35em}
+\textbf{Potpis:}\par
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\prviAutor & \drugiAutor \\
+\treciAutor & \cetvrtiAutor
+\end{tabularx}
+\endgroup
+
+\end{document}
