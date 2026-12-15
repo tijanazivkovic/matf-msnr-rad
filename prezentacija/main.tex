@@ -1,0 +1,254 @@
+\documentclass[10pt]{beamer}
+
+% \setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize item}{\mitemover{\moloch@circle}{\overhangCircle}}
+\setbeamertemplate{itemize subitem}{\mitemover{\moloch@square}{\overhangSquare}}
+\setbeamertemplate{itemize subsubitem}{\mitemover{\moloch@triangle}{\overhangTriangle}}
+\setbeamertemplate{caption label separator}{: }
+\setbeamertemplate{caption}[numbered]
+
+\usetheme[colortheme=default]{moloch}
+
+
+
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,serbian]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs,array,tabularx}
+
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec,fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{mDarkBrown}{HTML}{604c38}
+\definecolor{mDarkTeal}{HTML}{23373b}
+\definecolor{mLightBrown}{HTML}{EB811B}
+\definecolor{mLightGreen}{RGB}{0,128,128}
+
+\title{Uticaj dostupnosti LLM-ova na samostalnost studenata pri rešavanju problema}
+\subtitle{Metodologija stručnog i naučnog rada}
+\date{}
+\author{
+\makebox[\textwidth][l]{
+	\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+	Živković Tijana, 1109/2026 & Matić Mihajlo, 1083/2026 \\ [0.3em]
+	Nikolić Ivana, 1091/2026 & Božić Radovan, 1127/2026 \\ [5em]
+	\end{tabular}
+	}
+}
+\institute{\hfill Matematički fakultet, Univerzitet u Beogradu}
+
+
+\molochset{progressbar=foot}
+\setbeamercolor{background canvas}{bg=white}
+
+\begin{document}
+
+\setbeamercolor{itemize item}{fg=mLightBrown}
+\setbeamercolor{itemize subitem}{fg=mLightGreen}
+
+\begin{frame}[plain, noframenumbering]
+	\titlepage
+\end{frame}
+\setcounter{framenumber}{0}
+% sadržaj nemamo, jer nam sekcije ne znače ništa
+% već imamo mali broj slajdova
+% \begin{frame}{Agenda}
+%   \tableofcontents
+% \end{frame}
+
+% nemamo mesta za prazne slajdove sa naslovima sekcija
+% sve su sekcije zakomentarisane
+% \section{Background}
+
+
+
+\begin{frame}{Uvod}
+	
+\end{frame}
+
+
+\begin{frame}{Metodologija}
+	\vspace{0.5em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Upitnik}
+			\begin{itemize}
+				\item Anonimno i dobrovoljno popunjavanje
+				\item {\large 22} obavezna pitanja, organizovana u {\large 5} sekcija
+				\item 1 granajuće pitanje
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{2em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Uzorak ispitanika}
+			\begin{itemize}
+				\item Studenti smera Informatika, Matematičkog fakulteta
+				\item {\large 42} učestvovalo u istraživanju  
+				\item {\large 41} koristi LLM pri rešavanju problema
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	
+	\begin{center}
+		\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{0.31\textwidth}}@{}}
+			{\Huge\bfseries \color{mLightGreen} 20} & {\Huge\bfseries \color{mLightBrown} 21} & {\Huge\bfseries \color{mDarkTeal} 1} \\[-0.8em]
+			{\small \color{mLightGreen} osnovne studije} & {\small \color{mLightBrown} master studije} & {\small \color{mDarkTeal} doktorske studije}
+		\end{tabular}
+	\end{center}
+\end{frame}
+
+\begin{frame}{Rezultati istraživanja}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Period i način upotrebe LLM-a}
+			\vspace{-2em}
+			\begin{center}
+				\begin{tabular}{@{\hspace{0em}}*{4}{>{\centering\arraybackslash}p{0.23\textwidth}}@{}}
+					{\large\bfseries \color{mLightGreen} $\approx$87\%} & {\large\bfseries \color{mLightGreen} $\approx$78\%} & {\large\bfseries \color{mLightBrown} $\approx$85\%} & {\large\bfseries \color{mDarkTeal} $\approx$34\%} \\[-0.8em]
+					{\small \color{mLightGreen} koristi od osnovnih studija} & {\small \color{mLightGreen} koristi duže od 1 godine} & {\small \color{mLightBrown} zna kako LLM funkcioniše} & {\small \color{mDarkTeal} najpre zatraži nagoveštaj} \\[-0.6em]
+				\end{tabular}
+			\end{center}
+			\begin{itemize}
+				\item Najčešća upotreba: provera sopstvenog rešenja
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{1em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Samostalan rad pre upotrebe LLM-a}
+			\begin{itemize}
+				\item {\color{mLightBrown}{\large $\approx$95\%}  barem jednom} pokuša samostalno
+				\item {\large $\approx$63\%} nije saglasno da je teže proceniti težinu zadatka
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.32\linewidth]{pieKraceLakProblem.png}
+		\hfill
+		\includegraphics[width=0.6\linewidth]{pieKraceTezakProblemLegend.png}
+		\vspace{-0.5em}
+		\caption{\centering\footnotesize Pokušaj rešavanja lakog, odnosno teškog problema traje kraće.}
+		\label{fig:kraceResavanjeLakogTeskog}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Rezultati istraživanja}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Samostalan rad pre upotrebe LLM-a}
+			\begin{itemize}
+				\item LLM kao {\color{mLightBrown}\textbf{prvi izvor}} pomoći: za {\color{mLightBrown}{\large $\approx$70\%}} često ili uvek 
+				\item LLM kao {\color{mLightGreen}\textbf{poslednji izvor}} pomoći: {\color{mLightGreen}{\large $\approx$78\%}} nije saglasno
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{2em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Prihvatanje rešenja dobijenog upotrebom LLM-a}
+			\begin{itemize}
+				\item LLM {\color{mLightBrown}\textbf{za proveru}} dobijenog rešenja: {\color{mLightBrown}{\large $\approx$46\%}} često ili uvek
+				\item LLM za rešavanje sličnog problema: {\large $\approx$29\%} često ili uvek
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.52\linewidth]{pieVaznostRazumevanja.png}
+		\hfill
+		\includegraphics[width=0.47\linewidth]{piePrihvatanjeNesigurniLegend.png}
+		\caption{\centering\footnotesize Važnost razumevanja dobijenog rešenja i učestalost prihvatanja bez razumevanja u potpunosti.}
+		\label{fig:vaznostRazumevanjaIPrihvatanjeUprkos}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Rezultati istraživanja}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Lična ocena sopstvene samostalnosti pri rešavanju problema}
+			\begin{itemize}
+				\item Da li smatraš da samostalno rešavaš problem iako koristiš LLM tokom rešavanja? $\rightarrow$ {\color{mLightBrown}{\large $\approx$51\%}} kaže {\color{mLightBrown}\textbf{da}}
+				\item Broj \textbf{samostalno} rešenih problema u odnosu na broj rešenih uz LLM:
+			\end{itemize}
+			\vspace{-1.5em}
+			\begin{center}
+				\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{0.2\textwidth}}@{}}
+					{\large\bfseries \color{mLightBrown} $\approx$39\%} & {\large\bfseries \color{mDarkTeal} $\approx$39\%} & {\large\bfseries \color{mLightGreen} $\approx$22\%} \\[-0.8em]
+					{\small \color{mLightBrown} manji} & {\small \color{mDarkTeal} isti} & {\small \color{mLightGreen} veći} \\[-0.6em]
+				\end{tabular}
+			\end{center}
+			\begin{itemize}
+				\item Najčešći razlog upotrebe LLM-a: pronalaženje drugih metoda
+				\item Od kada koristiš LLM, kako se promenila tvoja samostalnost u rešavanju problema?
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\begin{table}[htbp]
+		\centering
+		% \caption{Odgovori (41 ukupno) na otvoreno pitanje o promenama u samostalnosti studenata pri rešavanju problema razvrstani po kategorijama.}
+		\label{tab:otvorenoPitanjeOdgovori}
+		\begin{tabularx}{0.52\linewidth}{@{}lr@{}}
+			\toprule
+			\textbf{Kategorija odgovora} & \textbf{Broj} \\
+			\midrule
+			Nepotpuni odgovori & 4 \\
+			Povećana samostalnost & 4 \\
+			Nepromenjena samostalnost & 6 \\
+			Ne može se direktno zaključiti & 13 \\
+			Smanjena samostalnost & 14 \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+\end{frame}
+
+\begin{frame}{Diskusija}
+	
+\end{frame}
+
+\begin{frame}{Zaključak}
+	
+\end{frame}
+
+\begin{frame}{Literatura}
+	
+\end{frame}
+
+% \section{Plan}
+
+% \begin{frame}{Tabela primer}
+%  \begin{table}
+%     \centering
+%     \begin{tabular}{rll}
+%       \toprule
+%      Phase & Scope & Owner \\
+%      \midrule
+%      1 & Read replicas & Priya \\
+%      2 & Write path cutover & Diego \\
+%      3 & Decommission old store & Aisha \\
+%      \bottomrule
+%    \end{tabular}
+%  \end{table}
+% \end{frame}
+
+
+% taman slajd - Hvala na pažnji oduzima ceo slajd, namerno nije dodat
+% poslednji slajd treba da bude literatura
+% \begin{frame}[standout]
+%   Thank you
+% \end{frame}
+
+\end{document}
