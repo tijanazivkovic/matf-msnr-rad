@@ -215,16 +215,121 @@
 	\end{table}
 \end{frame}
 
+% ====================================================
+% Radovan: Diskusija (2 slajda), Zaključak, Literatura
+% ====================================================
+
 \begin{frame}{Diskusija}
-	
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Samostalni pokušaj i prvi izvor pomoći}
+			\begin{itemize}
+				\item {\color{mLightBrown}{\large $\approx$95\%}} prvo pokuša samostalno, a za {\color{mLightBrown}{\large $\approx$70\%}} LLM je često ili uvek prvi izvor pomoći
+				\item Kolegu ili nastavnika najpre bi pitalo samo {\large $\approx$5\%}
+				\item LLM zamenjuje {\color{mLightBrown}\textbf{kolege i nastavnike}}, ne sopstveni pokušaj
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{2em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Razumevanje i provera rešenja}
+			\begin{itemize}
+				\item Razumevanje je važno za {\color{mLightGreen}{\large $\approx$90\%}}, a {\color{mLightBrown}{\large $\approx$32\%}} ponekad ili često prihvati rešenje koje ne razume u potpunosti
+				\item {\color{mLightBrown}{\large $\approx$46\%}} često ili uvek proverava rešenje LLM-om: i \textbf{provera prelazi na alat}
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Diskusija}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Način upotrebe važniji je od same upotrebe}
+		\end{column}
+	\end{columns}
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}
+			% siva traka = cela grupa (100%), obojeni deo = koliko njih kaže „manji“
+			\node[anchor=south west, font=\small] at (-2.9,1.05) {Za sličan problem ponovo koristi LLM:};
+			\node[anchor=east, font=\small] at (-0.1,0.55) {često ili uvek};
+			\fill[black!10] (0,0.35) rectangle (4,0.75);
+			\fill[mLightBrown] (0,0.35) rectangle (2.67,0.75);
+			\node[anchor=west, font=\small\bfseries, text=mLightBrown] at (4.05,0.55) {8 od 12 ($\approx$67\%)};
+			\node[anchor=east, font=\small] at (-0.1,-0.05) {ponekad ili ređe};
+			\fill[black!10] (0,-0.25) rectangle (4,0.15);
+			\fill[mLightGreen] (0,-0.25) rectangle (1.1,0.15);
+			\node[anchor=west, font=\small\bfseries, text=mLightGreen] at (4.05,-0.05) {8 od 29 ($\approx$28\%)};
+		\end{tikzpicture}
+		\caption{\centering\footnotesize Koliko njih navodi da samostalno rešava manje problema.}
+		\label{fig:nacinUpotrebe}
+	\end{figure}
+	\vspace{-0.5em}
+	\begin{itemize}
+		\item Oslanjanje na alat umesto učenja, kao u [1]
+		\item LLM ubrzava rad kao u [5], ali samostalnost ne raste
+	\end{itemize}
+	\vspace{1em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Ograničenja}
+			\begin{itemize}
+				\item Mali prigodan uzorak sa jednog smera
+				\item Samoprocena: povezanost, ne uzrok
+				\item Lak i težak problem nisu definisani
+			\end{itemize}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 \begin{frame}{Zaključak}
-	
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Da li LLM-ovi utiču na samostalnost studenata?}
+			\begin{itemize}
+				\item {\color{mLightBrown}\textbf{Utiču, ali zavisi od načina upotrebe}}
+				\item Studenti prvo pokušaju sami, a zatim pitaju LLM
+				\item Manju samostalnost češće navode oni koji LLM ponovo koriste za sličan problem
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{1.5em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Preporuke studentima}
+			\begin{itemize}
+				\item Sledeći sličan problem bez LLM-a
+				\item Nagoveštaj umesto celog rešenja
+				\item Sopstvena provera rešenja, a ne LLM-om
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{1.5em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Dalja istraživanja}
+			\begin{itemize}
+				\item Veći i raznovrsniji uzorak
+				\item Merenje uspeha na zadacima, ne samo samoprocena
+				\item Preciznija definicija samostalnosti
+			\end{itemize}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 \begin{frame}{Literatura}
-	
+	\scriptsize
+	\urlstyle{same}
+	\begin{enumerate}
+		\item[{[1]}] A. Darvishi, H. Khosravi, S. Sadiq, D. Gašević, G. Siemens. Impact of AI assistance on student agency. \emph{Computers \& Education}, 210:104967, 2024.
+		\item[{[2]}] EdCircuit Staff. Student agency in the age of AI. \url{https://edcircuit.com/student-agency-in-the-age-of-ai/}, 2026.
+		\item[{[3]}] H.-H. Hachem, F. Primus, K. Linden, F. Heintz, M. Wiggberg. The dizzy spells of AI: Enacting intellectual independence in AI literacy and AI-mediated learning. \emph{Human-Centric Intelligent Systems}, 6(3):390--411, 2026.
+		\item[{[4]}] J. H. Kim, A. M. Moldavan (ur.). \emph{Human Cognitive Agency in AI-Mediated Learning}. IGI Global Scientific Publishing, 2026.
+		\item[{[5]}] F. R. R. Pratama, F. Ekarini. The influence of artificial intelligence (AI) use on learning motivation and task independence among PTIK students at Semarang State University. \emph{Journal of Educational Sciences}, 9(5):3412--3423, 2025.
+		\item[{[6]}] S. V. D. Rahayu, F. R. Fauzi, A. Susanty. Enhancing student independence through the integration of learning with artificial intelligence tools. \emph{ODELIA}, 1(2):36--47, 2023.
+		\item[{[7]}] P. H. Winne, A. F. Hadwin. Studying as self-regulated learning. U: \emph{Metacognition in Educational Theory and Practice}, str. 277--304. Lawrence Erlbaum Associates, 1998.
+	\end{enumerate}
 \end{frame}
 
 % \section{Plan}
