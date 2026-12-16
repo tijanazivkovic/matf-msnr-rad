@@ -9,8 +9,6 @@
 
 \usetheme[colortheme=default]{moloch}
 
-
-
 \usepackage[T2A,T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english,serbian]{babel}
@@ -34,6 +32,16 @@
 \definecolor{mLightBrown}{HTML}{EB811B}
 \definecolor{mLightGreen}{RGB}{0,128,128}
 
+\usetikzlibrary{calc}
+\definecolor{toDark}{HTML}{23373B}
+\definecolor{toOrange}{HTML}{EB811B}
+\definecolor{toTeal}{HTML}{008080}
+\definecolor{toLight}{HTML}{F2F4F4}
+\definecolor{toGray}{HTML}{6B7B7E}
+\newcommand{\toIzvor}[1]{{\fontsize{6}{7}\selectfont\color{toGray}\itshape #1\par}}
+\newcommand{\toB}[2]{\par\hangindent=0.75em\hangafter=1\noindent\makebox[0.75em][l]{\textcolor{#1}{\textbullet}}#2\par\vspace{0.2em}}
+\newcommand{\toTekst}{\fontsize{6.8}{8}\selectfont}
+
 \title{Uticaj dostupnosti LLM-ova na samostalnost studenata pri rešavanju problema}
 \subtitle{Metodologija stručnog i naučnog rada}
 \date{}
@@ -46,7 +54,6 @@
 	}
 }
 \institute{\hfill Matematički fakultet, Univerzitet u Beogradu}
-
 
 \molochset{progressbar=foot}
 \setbeamercolor{background canvas}{bg=white}
@@ -70,12 +77,200 @@
 % sve su sekcije zakomentarisane
 % \section{Background}
 
-
-
 \begin{frame}{Uvod}
-	
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Kako je LLM promenio traženje pomoći}
+			\begin{itemize}
+				\item Ranije: samostalna potraga na internetu, u knjigama, kod profesora
+				\item Danas: jedan upit daje {\color{mLightBrown}\textbf{nagoveštaj, objašnjenje ili celo rešenje}}
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{2em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Istraživanja daju različitu sliku}
+			\begin{itemize}
+				\item {\color{mLightGreen}\textbf{Za:}} studenti koji više koriste AI procenjuju sebe kao motivisanije i samostalnije pri izradi zadataka [5]
+				\item {\color{mLightBrown}\textbf{Protiv:}} oslanjanje na AI umesto učenja [1]
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\begin{center}
+		\begin{tabular}{@{}*{2}{>{\centering\arraybackslash}p{0.4\textwidth}}@{}}
+			{\Huge\bfseries \color{mLightGreen} 14\%} & {\Huge\bfseries \color{mLightBrown} 31\%} \\[-0.8em]
+			{\small \color{mLightGreen} loših komentara uz AI} & {\small \color{mLightBrown} loših komentara kad se AI ukloni}
+		\end{tabular}
+	\end{center}
 \end{frame}
 
+\begin{frame}{Uvod}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			{\large\bfseries\color{mDarkTeal}Šta student radi kada naiđe na prepreku?}
+			\vspace{1.2em}
+
+			\textbf{\color{mDarkTeal}Cilj rada}
+			\begin{itemize}
+				\item Ispitati kako dostupnost LLM-a utiče na {\color{mLightBrown}\textbf{samostalnost}} studenata pri rešavanju problema
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	\vspace{2em}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Istraživačka pitanja}
+			\begin{enumerate}
+				\item {\color{mLightGreen}\textbf{Pre pomoći:}} koliko dugo pokušavaju sami, da li to zavisi od težine problema i da li im je LLM prvi izvor pomoći?
+				\item {\color{mLightGreen}\textbf{Posle odgovora:}} koliko razumeju i proveravaju rešenja pre nego što ih prihvate?
+				\item {\color{mLightGreen}\textbf{Kroz vreme:}} kako sami procenjuju promenu svoje samostalnosti?
+			\end{enumerate}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Teorijski okvir}
+	\begin{columns}[T]
+		\begin{column}{\textwidth}
+			\textbf{\color{mDarkTeal}Dobar rezultat više nije dokaz truda}
+		\end{column}
+	\end{columns}
+	\vspace{1.5em}
+	\begin{center}
+		\begin{tikzpicture}[box/.style={rounded corners=3pt, minimum height=1.1cm, align=center, font=\bfseries}, arr/.style={-{Stealth[length=2.5mm]}, line width=1.2pt, black!45}]
+			\node[box, fill=black!8, minimum width=2.3cm] (z) at (0,0) {Zadatak};
+			\node[box, fill=mLightGreen, text=white, minimum width=3.6cm] (p) at (3.6,0) {Proces rešavanja};
+			\node[box, fill=black!8, minimum width=2.3cm] (r) at (7.2,0) {Rezultat};
+			\draw[arr] (z) -- (p); \draw[arr] (p) -- (r);
+			\node[font=\footnotesize, align=center, text width=3.6cm, below=0.25cm of p] {Koliko je student razmišljao sam?};
+			\node[font=\footnotesize, align=center, text width=2.6cm, below=0.25cm of r] {Ne pokazuje ko je uradio posao};
+		\end{tikzpicture}
+	\end{center}
+	\vspace{0.5em}
+	\begin{itemize}
+		\item Dok je AI pomagao rad je bio dobar, a bez njega lošiji: veština nije naučena [1]
+		\item Bolji rezultat ne znači i više učenja [2]
+		\item Isti AI može da razmišlja umesto studenta ili da mu pomogne da razvije veštinu [4]
+	\end{itemize}
+	\vspace{0.8em}
+	{\color{mLightBrown}\textbf{Zato se fokus pomera sa rezultata na proces}}
+\end{frame}
+
+\begin{frame}{Teorijski okvir}
+  \textbf{Šta je samostalnost?}\\[0.1em]
+  {\small\color{toGray}\itshape Sposobnost studenta da znanje stiče bez dodatne pomoći}
+
+  \vspace{-0.3em}
+  \centering
+  \begin{tikzpicture}[
+      card/.style={fill=toLight, minimum width=4.05cm, inner xsep=0.15cm, inner ysep=0.14cm},
+      acc/.style={line width=2.2pt},
+      veza/.style={toOrange, line width=1.1pt, dash pattern=on 3pt off 2pt}]
+    \node[card, anchor=south] (a) at (-3.45, 0.25)
+      {\begin{minipage}[t][1.85cm][t]{3.75cm}\raggedright {\small\bfseries\color{toTeal}Kontrola učenja}\par\vspace{0.15em}
+       {\toTekst Student sam odlučuje o učenju.\par Model COPES: uslovi, operacije, proizvodi, evaluacije, standardi.\par}\vspace{0.15em}
+       \toIzvor{Winne i Hadwin, 1998}\end{minipage}};
+    \node[card, anchor=south] (b) at ( 3.45, 0.25)
+      {\begin{minipage}[t][1.85cm][t]{3.75cm}\raggedright {\small\bfseries\color{toTeal}Samoregulacija}\par\vspace{0.15em}
+       {\toTekst Student sam usmerava svoj rad, što se prati kroz kvalitet onoga što preda.\par}\vspace{0.15em}
+       \toIzvor{Darvishi i saradnici, 2024}\end{minipage}};
+    \node[card, anchor=north] (c) at (-3.45,-0.25)
+      {\begin{minipage}[t][1.85cm][t]{3.75cm}\raggedright {\small\bfseries\color{toOrange}Organizacija}\par\vspace{0.15em}
+       {\toTekst Presudno je da student sam organizuje proces učenja i samostalno istražuje.\par}\vspace{0.15em}
+       \toIzvor{Rahayu i saradnici, 2023}\end{minipage}};
+    \node[card, anchor=north] (d) at ( 3.45,-0.25)
+      {\begin{minipage}[t][1.85cm][t]{3.75cm}\raggedright {\small\bfseries\color{toOrange}Motivacija}\par\vspace{0.15em}
+       {\toTekst Posmatra se odvojeno od odgovornosti i samostalnosti u izvršavanju zadataka.\par}\vspace{0.15em}
+       \toIzvor{Pratama i Ekarini, 2025}\end{minipage}};
+    \foreach \n/\c in {a/toTeal,b/toTeal,c/toOrange,d/toOrange}
+      \draw[\c,acc] (\n.north west) -- (\n.south west);
+    \node[fill=toDark, text=white, rounded corners=4pt, inner xsep=6pt, inner ysep=7pt,
+          font=\footnotesize\bfseries] (s) at (0,0) {Samostalnost};
+    \draw[veza] (s.north west) -- (a.east);
+    \draw[veza] (s.north east) -- (b.west);
+    \draw[veza] (s.south west) -- (c.east);
+    \draw[veza] (s.south east) -- (d.west);
+  \end{tikzpicture}
+
+  \vspace{0.1em}
+  {\footnotesize\color{toGray}Intelektualna nezavisnost nije cilj, već polazna tačka učenja\par}
+  \toIzvor{Hachem i saradnici, 2026}
+\end{frame}
+
+\begin{frame}{Teorijski okvir}
+  \textbf{Uloga modela u literaturi}
+
+  \vspace{0.5em}
+  \centering
+  \begin{tikzpicture}[
+      head/.style={minimum width=5.3cm, minimum height=0.62cm, text=white,
+                   font=\small\bfseries, inner sep=0.15cm},
+      body/.style={fill=toLight, minimum width=5.3cm, text width=4.95cm,
+                   align=left, inner sep=0.18cm, minimum height=2.2cm},
+      res/.style={minimum width=5.3cm, minimum height=0.62cm,
+                  font=\footnotesize\bfseries, inner sep=0.12cm}]
+    \node[head, fill=toTeal] (h1) at (-2.75,0) {Podrška učenju};
+    \node[body, below=0pt of h1] (b1) {%
+      {\fontsize{8}{9.6}\selectfont\raggedright
+       \toB{toTeal}{Model daje strukturu učenju.}
+       \toB{toTeal}{Ne ulazi u proces razmišljanja.}
+       \toB{toTeal}{Odluke i zaključci su na studentu.}}\vspace{0.4em}
+      \toIzvor{Rahayu i saradnici, 2023}};
+    \node[res, below=0pt of b1, draw=toTeal, text=toTeal, line width=0.8pt]
+      {samostalnost raste};
+    \node[head, fill=toOrange] (h2) at (2.75,0) {Direktna pomoć};
+    \node[body, below=0pt of h2] (b2) {%
+      {\fontsize{8}{9.6}\selectfont\raggedright
+       \toB{toOrange}{Model utiče na odluke studenta.}
+       \toB{toOrange}{Uz pomoć efikasnost raste.}
+       \toB{toOrange}{Bez pomoći učinak opada.}}\vspace{0.4em}
+      \toIzvor{Darvishi i saradnici, 2024}};
+    \node[res, below=0pt of b2, draw=toOrange, text=toOrange, line width=0.8pt]
+      {samostalnost opada};
+  \end{tikzpicture}
+
+  \vspace{0.7em}
+  \begin{tikzpicture}
+    \node[fill=toDark, text=white, text width=10.6cm, align=center,
+          inner sep=0.2cm, font=\footnotesize]
+      {\textbf{Presudno:} model pomaže, ali ne razmišlja umesto studenta\\[0.1em]
+       {\fontsize{6}{7}\selectfont\itshape EdCircuit, Student Agency in the Age of AI, 2026}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Teorijski okvir}
+  \textbf{Gde je fokus?}
+
+  \vspace{0.5em}
+  \centering
+  \begin{tikzpicture}[
+      head/.style={minimum width=4.6cm, minimum height=0.62cm, text=white,
+                   font=\small\bfseries, inner sep=0.15cm},
+      item/.style={fill=toLight, minimum width=4.6cm, text width=4.2cm,
+                   align=left, inner sep=0.14cm, minimum height=1.0cm},
+      arr/.style={-{Stealth[length=2.6mm]}, line width=1.6pt, toOrange}]
+    \node[head, fill=toGray] (l0) at (-2.75,0) {Literatura: Merljivo};
+    \node[item, below=4pt of l0] (l1)
+      {{\footnotesize\bfseries Kvalitet rada}\\{\scriptsize Rad sa pomoći i bez nje}};
+    \node[item, below=4pt of l1] (l2)
+      {{\footnotesize\bfseries Efikasnost}\\{\scriptsize Brzina i uspeh na zadacima}};
+    \node[item, below=4pt of l2] (l3)
+      {{\footnotesize\bfseries Merljivi pokazatelji}\\{\scriptsize Imaju prednost u radovima}};
+    \node[head, fill=toTeal] (r0) at (2.75,0) {Naš fokus: Doživljaj};
+    \node[item, below=4pt of r0] (r1)
+      {{\footnotesize\bfseries\color{toTeal}Šta vodi ka alatu}\\{\scriptsize $\rightarrow$ Razlozi upotrebe}};
+    \node[item, below=4pt of r1] (r2)
+      {{\footnotesize\bfseries\color{toTeal}Kako ga koriste}\\{\scriptsize $\rightarrow$ Nagoveštaj ili rešenje}};
+    \node[item, below=4pt of r2] (r3)
+      {{\footnotesize\bfseries\color{toTeal}Sigurnost}\\{\scriptsize $\rightarrow$ Prihvatanje i provera}};
+    \coordinate (m) at ($(l2.center)!0.5!(r2.center)$);
+    \draw[arr] ($(l2.east|-m)+(0.12,0)$) -- ($(r2.west|-m)+(-0.12,0)$);
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  {\footnotesize\color{toGray}Psihološka strana upotrebe ostavlja najviše prostora za istraživanje}
+\end{frame}
 
 \begin{frame}{Metodologija}
 	\vspace{0.5em}
@@ -348,7 +543,6 @@
 %    \end{tabular}
 %  \end{table}
 % \end{frame}
-
 
 % taman slajd - Hvala na pažnji oduzima ceo slajd, namerno nije dodat
 % poslednji slajd treba da bude literatura
