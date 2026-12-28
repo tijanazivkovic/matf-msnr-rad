@@ -147,13 +147,16 @@ Matematički fakultet, Univerzitet u Beogradu\par}
 \vspace{.1cm}
 
 \begin{abstract}
-  U radu ispitujemo kako dostupnost velikih jezičkih modela (LLM) utiče na
-  samostalnost studenata pri rešavanju problema. Anketa sprovedena među 42
-  studenta smera Informatika Matematičkog fakulteta pokazuje da studenti i
-  dalje prvo pokušavaju da reše problem sami, ali da je LLM većini prvi izvor
-  pomoći kada naiđu na prepreku. Uticaj na samostalnost najviše zavisi od
-  načina upotrebe: smanjenu samostalnost češće prijavljuju studenti koji za
-  sličan problem ponovo koriste LLM.
+   U radu ispitujemo kako studenti doživljavaju uticaj dostupnosti velikih
+   jezičkih modela (LLM) na sopstvenu samostalnost pri rešavanju problema.
+   Anketa sprovedena među 42 studenta smera Informatika Matematičkog fakulteta
+   pokazuje da studenti i dalje prvo pokušavaju da reše problem sami, ali da je
+   LLM većini prvi izvor pomoći kada zapnu i da većina zbog njega kraće
+   pokušava da reši težak problem. Razumevanje rešenja im je važno, ali skoro
+   trećina ponekad prihvati rešenje koje ne razume. U otvorenim odgovorima
+   studenti češće navode da im se samostalnost smanjila nego da je porasla, a
+   manji broj samostalno rešenih problema češće navode oni koji za sličan
+   problem ponovo koriste LLM.
 \end{abstract}
 
 {\small\setlength{\parskip}{0pt}\tableofcontents}
@@ -364,76 +367,116 @@ Odgovori studenata na otvoreno pitanje \textit{Od kada koristiš LLM, kako se pr
 \section{Diskusija dobijenih rezultata}
 \label{sec:diskusija}
 
-Rezultate tumačimo redom, prema istraživačkim pitanjima postavljenim u uvodu.
+Rezultate tumačimo prema istraživačkim pitanjima iz uvoda i pri tom odgovaramo
+na pitanja iz opisa teme. Pošto se anketa zasniva na samoproceni, rezultati
+opisuju kako studenti doživljavaju svoju samostalnost, a ne šta je čemu uzrok.
 
-\textbf{Samostalni pokušaj, težina problema i prvi izvor pomoći.} Skoro svi
-studenti (95.12\%) barem jednom pokušaju da reše problem sami, a polovina onih
-koji su naveli konkretno vreme pokušava 20 minuta ili duže. Ipak, za 70.73\%
-studenata LLM je često ili uvek prvi izvor pomoći. Ovi rezultati nisu u
-suprotnosti: LLM nije zamenio sopstveni pokušaj, već druge izvore pomoći, jer
-bi kolegu ili nastavnika najpre pitalo svega 4.88\% studenata. Pri tom studenti
-od LLM-a češće traže nagoveštaj nego kompletno rešenje. Više studenata kraće
-pokušava da reši težak nego lak problem (63.41\% naspram 43.90\%), što ukazuje
-da težina problema utiče na to koliko dugo je student istrajan pre nego što se
-obrati LLM-u.
+\textbf{Samostalni pokušaj i istrajnost.} Skoro svi studenti (39 od 41) barem
+jednom pokušaju da reše problem sami, a od 26 koji su naveli konkretno vreme,
+14 pokušava 20 minuta ili duže. Kada zapnu, LLM je za 70.73\% studenata često
+ili uvek prvi izvor pomoći, a kolegu ili nastavnika najpre bi pitalo svega
+dvoje. LLM im, dakle, ne služi umesto sopstvenog pokušaja, već kao prva pomoć
+posle njega. Na pitanje iz teme da li dostupnost LLM-a menja spremnost da
+istraju, studenti odgovaraju delimično potvrdno: zbog nje kraće pokušava da
+reši težak problem 63.41\%, a lak 43.90\% studenata. Od istih studenata, 18 je
+za težak problem dalo višu ocenu nego za lak, 16 istu, a 7 nižu, pa je razlika
+u očekivanom smeru, ali na granici statističke značajnosti (znakovni test:
+$p = 0.04$, Vilkoksonov test: $p = 0.16$).
 
 \textbf{Razumevanje i provera rešenja.} Razumevanje svakog koraka važno je za
-90.24\% studenata, a ipak skoro trećina (31.71\%) ponekad ili često prihvati
-rešenje koje ne razume u potpunosti. Zabrinjavajuće je i to što skoro polovina
-studenata (46.34\%) rešenje dobijeno od LLM-a često ili uvek proverava ponovo
-pomoću LLM-a, čime i sama provera prelazi na alat.
+90.24\% studenata, a ipak skoro trećina (13 od 41) ponekad ili često prihvati
+rešenje koje ne razume u potpunosti. Uz to, 46.34\% navodi da rešenje dobijeno
+od LLM-a često ili uvek proverava ponovo pomoću LLM-a. Ovaj podatak treba
+tumačiti oprezno, jer je pitanje moglo da se shvati i kao provera sopstvenog
+rešenja.
 
-\textbf{Lična procena samostalnosti.} Studenti su podeljeni u proceni sopstvene
-samostalnosti, ali u otvorenim odgovorima najčešće navode da se ona smanjila.
-Jedan student piše: \textit{„Mnogo se oslanjam na rešenja koja LLM daje. Ređe
-ceo problem rešim sam.“}, a drugi da ima \textit{„manju toleranciju na
-sopstvene greške i blokade“}, pa se zbog toga okreće LLM-u. Upečatljivo je da
-procena više zavisi od načina na koji student koristi LLM nego od same
-upotrebe. Od 12 studenata koji za sličan problem često ili uvek ponovo koriste
-LLM, njih 8 (66.67\%) navodi da je broj samostalno rešenih problema manji, dok
-je među ostalih 29 studenata taj udeo 27.59\% (8 studenata). Slično važi i za
-studente koji ponekad ili često prihvate rešenje koje ne razumeju: od njih 13,
-manji broj samostalno rešenih problema navodi 7 (53.85\%), a među ostalih 28
-studenata 9 (32.14\%). Ovo odgovara nalazu Darvishija i saradnika da se
-studenti pre oslanjaju na pomoć veštačke inteligencije nego što iz nje
-uče~\cite{darvishi2024impact}. Sa druge strane, kao i u istraživanju Pratame i
-Ekarini~\cite{pratama2025influence}, studenti LLM pre svega vide kao alat koji
-im ubrzava rad i daje brzu povratnu informaciju, ali za razliku od tog
-istraživanja, naši ispitanici ne zaključuju da im je samostalnost zbog toga
-porasla.
+\textbf{Lična procena samostalnosti.} Na pitanje iz teme da li LLM povećava ili
+smanjuje samostalnost, studenti se najjasnije izjašnjavaju u otvorenim
+odgovorima (Tabela~\ref{tab:otvorenoPitanjeOdgovori}): 14 navodi da se
+smanjila, 6 da se nije promenila, a samo 4 da je porasla. Jedan student piše:
+\textit{„Mnogo se oslanjam na rešenja koja LLM daje. Ređe ceo problem rešim
+sam.“} Pitanje da li problem rešavaju samostalno iako koriste LLM podelilo je
+studente (21 prema 20), ali ono meri da li student rešenje smatra svojim, a ne
+kako se njegova samostalnost promenila.
 
-\textbf{Ograničenja istraživanja.} Uzorak je mali i prigodan, sa jednog smera i
-jednog fakulteta, a svi podaci zasnivaju se na samoproceni, pa rezultate treba
-tumačiti kao indikativne. Neka pitanja su verovatno različito shvaćena: od 9
-studenata koji su naveli da je broj samostalno rešenih problema veći, njih 4 u
-otvorenom odgovoru navodi da im se samostalnost smanjila. Takođe, lak i težak
-problem nisu bili definisani u upitniku, pa ih je svaki student tumačio prema
-sopstvenom iskustvu.
+\begin{table}[htbp]
+	\centering
+	\caption{Ukrštanje odgovora na dva pitanja: koliko često student za sličan problem ponovo koristi LLM (redovi) i da li je broj samostalno rešenih problema manji, isti ili veći od broja rešenih uz LLM (kolone).}
+	\label{tab:ukrstanje}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		\textbf{Za sličan problem ponovo koristi LLM} & \textbf{Manji} & \textbf{Isti} & \textbf{Veći} & \textbf{Ukupno} \\
+		\midrule
+		1 -- nikada & 0 & 1 & 1 & 2 \\
+		2 -- retko & 3 & 6 & 3 & 12 \\
+		3 -- ponekad & 5 & 6 & 4 & 15 \\
+		4 -- često & 4 & 3 & 1 & 8 \\
+		5 -- uvek & 4 & 0 & 0 & 4 \\
+		\midrule
+		Ukupno & 16 & 16 & 9 & 41 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Što student češće za sličan problem ponovo koristi LLM, to češće navodi da
+samostalno rešava manje problema (Tabela~\ref{tab:ukrstanje}): tako odgovara 8
+od 12 studenata koji to rade često ili uvek, a 8 od ostalih 29 (Fišerov test,
+engl.~\emph{Fisher's exact test}, $p = 0.03$). Ovo ne znači da ponovna
+upotreba smanjuje samostalnost, jer dva pitanja delom opisuju isto ponašanje:
+ko sličan problem rešava uz LLM, taj ga ne rešava sam. Ostala poređenja,
+uključujući ona najavljena u metodologiji (dužina upotrebe LLM-a, poznavanje
+njegovog rada, nivo studija, traženje kompletnog rešenja i prihvatanje rešenja
+koje student ne razume), nisu pokazala statistički značajne razlike. Procena
+je, dakle, povezana sa tim koliko često se student vraća LLM-u kod sličnih
+problema, ali ne nalazimo vezu sa tim da li od njega traži nagoveštaj ili celo
+rešenje.
+
+Ovaj nalaz odgovara zaključku Darvishija i saradnika da se studenti pre
+oslanjaju na pomoć veštačke inteligencije nego što iz nje
+uče~\cite{darvishi2024impact}. Pratama i Ekarini~\cite{pratama2025influence}
+upotrebu alata veštačke inteligencije povezuju sa većom samostalnošću, najviše
+zbog lakšeg pristupa informacijama i brze povratne informacije. I naši
+ispitanici često navode brži rad kao razlog upotrebe (53.66\%, iako je
+najčešći razlog upoznavanje drugih načina rešavanja, 68.29\%), ali samo četvoro
+navodi da im je samostalnost porasla. Razlika može poticati i od toga što to
+istraživanje samostalnost meri kroz planiranje, inicijativu i traženje
+informacija, a naše kroz rešavanje problema bez LLM-a.
+
+\textbf{Ograničenja istraživanja.} Uzorak je mali i prigodan, sa jednog smera,
+a pošto LLM koristi 41 od 42 ispitanika, nije bilo moguće poređenje sa onima
+koji ga ne koriste. Veze između odgovora ne govore o uzroku: moguće je i da
+manje samostalni studenti češće koriste LLM. Grupe u poređenjima su male, a
+poređenja ima više, pa i razlike sa $p$ blizu 0.05 treba proveriti na većem
+uzorku. Pitanje o broju samostalno rešenih problema verovatno je različito
+shvaćeno: od 9 studenata koji su odgovorili „veći“, 4 u otvorenom odgovoru
+navode da im se samostalnost smanjila. Pojedine kategorije odgovora se
+preklapaju („11--20 minuta“ i „20 minuta -- 1 sat“, „barem jednom“ i „više
+puta“), a lak i težak problem nisu bili definisani.
 
 \section{Zaključak}
 \label{sec:zakljucak}
 
-Cilj rada bio je da ispita kako dostupnost LLM-a utiče na samostalnost
-studenata pri rešavanju problema. Rezultati ankete pokazuju da studenti i dalje
-prvo pokušavaju da reše problem sami, ali da je, kada zapnu, LLM većini prvi
-izvor pomoći, umesto kolega, nastavnika i beleški. Kod težih problema studenti
-nešto češće skraćuju samostalni pokušaj, ali ta razlika nije pouzdana.
-Razumevanje rešenja im je važno, ali skoro trećina ponekad prihvati rešenje
-koje ne razume, a skoro polovina rešenje proverava ponovo pomoću LLM-a.
+Cilj rada bio je da ispita kako studenti doživljavaju uticaj dostupnosti LLM-a
+na svoju samostalnost pri rešavanju problema. Studenti i dalje prvo pokušavaju
+sami, a kada zapnu, LLM im je najčešće prvi izvor pomoći, daleko češće od
+kolega i nastavnika. Većina navodi da zbog dostupnosti LLM-a kraće pokušava da
+sama reši težak problem, a manje njih to navodi za lak problem, mada je ta
+razlika na granici statističke značajnosti. Razumevanje rešenja im je važno,
+ali skoro trećina ponekad prihvati rešenje koje ne razume.
 
-Odgovor na pitanje iz podnaslova zato nije jednostavno \glqq{}da\grqq{} ili
-\glqq{}ne\grqq{}. LLM utiče na samostalnost, ali se upotreba za nagoveštaj ne
-može posmatrati na isti način kao upotreba u kojoj LLM postavi celu osnovu
-rešenja. Smanjenu samostalnost prijavljuju upravo studenti koji prihvataju
-rešenja koja ne razumeju i koji za sličan problem ponovo koriste LLM. Na osnovu
-toga studentima preporučujemo da od LLM-a traže nagoveštaj umesto rešenja, da
-rešenje proveravaju sami i da posle rešavanja uz LLM pokušaju da sličan problem
-reše bez njega.
+Na pitanje iz podnaslova studenti pretežno odgovaraju potvrdno: u otvorenim
+odgovorima više njih navodi da im se samostalnost smanjila (14) nego da je
+porasla (4) ili ostala ista (6). Manji broj samostalno rešenih problema češće
+navode oni koji za sličan problem ponovo koriste LLM. Studenti, dakle, češće
+doživljavaju da im LLM smanjuje samostalnost nego da je povećava, ali da li je
+i stvarno smanjuje, ne može se utvrditi anketom na malom uzorku.
 
-U budućim istraživanjima bilo bi korisno ispitati veći i raznovrsniji uzorak,
-samoprocenu dopuniti merenjem uspeha na zadacima rešavanim sa LLM-om i bez
-njega, kao i preciznije definisati šta samostalnost znači u vreme kada je pomoć
-stalno dostupna.
+Studentima preporučujemo da posle rešavanja uz LLM sličan problem pokušaju da
+reše bez njega i da ne prihvataju rešenje koje ne razumeju. U budućim
+istraživanjima bilo bi korisno ispitati veći uzorak, upitnik pre slanja
+isprobati na nekoliko ispitanika, jednoznačno formulisati pitanja o broju
+samostalno rešenih problema i o težini problema, a samoprocenu dopuniti
+merenjem uspeha na zadacima sa LLM-om i bez njega.
 
 \clearpage
 \phantomsection
