@@ -1,0 +1,71 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{recenzija_stil}[2026/11/19 Stil sablona za recenziju]
+
+\RequirePackage[T2A,T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[serbian]{babel}
+\RequirePackage{paratype,microtype}
+\RequirePackage{amssymb}
+\RequirePackage[a4paper,left=2.3cm,right=2.3cm,top=2cm,bottom=2cm,
+  headheight=15pt,headsep=.5cm,footskip=.8cm]{geometry}
+\RequirePackage{xcolor,enumitem,titlesec,fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{url}
+\RequirePackage[unicode]{hyperref}
+\RequirePackage{bookmark}
+
+\definecolor{mastilo}{HTML}{17263A}
+\definecolor{akcenat}{HTML}{147D78}
+\definecolor{linkboja}{HTML}{265B9B}
+\definecolor{siva}{HTML}{607080}
+\definecolor{svetla}{HTML}{F4F7F8}
+\definecolor{linija}{HTML}{D5DFE3}
+\hypersetup{colorlinks=true,citecolor=akcenat,filecolor=linkboja,
+  linkcolor=akcenat,urlcolor=linkboja,pdftitle={Šablon za recenziju seminarskog rada}}
+\urlstyle{same}
+\newcommand{\odgovor}[1]{\textcolor{blue}{#1}}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\titleformat{\section}{\sffamily\large\bfseries\color{mastilo}}
+  {\textcolor{akcenat}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{.65em}
+\setlist[enumerate]{label=\textcolor{akcenat}{\sffamily\bfseries\arabic*.},
+  leftmargin=2em,labelsep=.65em,align=right,
+  topsep=.3em,itemsep=.35em,parsep=0pt,
+  before=\raggedright,beginpenalty=10000,midpenalty=0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{siva}Recenzija}
+\fancyfoot[R]{\sffamily\small\color{siva}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linija}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{prva}{\fancyhf{}
+  \fancyfoot[R]{\sffamily\small\color{siva}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+
+% Naslovni blok koristi iste podatke \title, \author i \date kao original.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{prva}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,
+    borderline west={3pt}{0pt}{akcenat},sharp corners,
+    left=12pt,right=0pt,top=2pt,bottom=3pt,before skip=0pt,after skip=1em]
+    {\sffamily\bfseries\fontsize{23}{28}\selectfont\color{mastilo}\@title\par}
+  \end{tcolorbox}
+  \begin{tcolorbox}[enhanced,colback=svetla,colframe=linija,boxrule=.4pt,
+    arc=1.5mm,left=9pt,right=9pt,top=7pt,bottom=7pt,
+    before skip=0pt,after skip=1em]
+    {\sffamily\color{mastilo}\@author\par}
+    \vspace{.3em}{\small\color{siva}\@date\par}
+  \end{tcolorbox}
+}
+\makeatother
+\AtBeginDocument{\color{mastilo}}
+
+\endinput
